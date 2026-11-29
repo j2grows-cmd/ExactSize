@@ -1,6 +1,6 @@
 name: CI
 
-# Pushes to main, pull requests and manual runs. Feature-branch pushes are
+# Pushes to main, pull requests and manual runs (Actions > CI > Run workflow). Feature-branch pushes are
 # covered by their pull request, so each change runs once (macOS minutes
 # count 10x on private repositories).
 on:
