@@ -45,6 +45,23 @@ struct RootView: View {
 
 // MARK: - Step 1: Import
 
+private struct ImportChrome: ViewModifier {
+    @Binding var showSettings: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .navigationTitle("ExactSize")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
+                        .accessibilityIdentifier("import.settings")
+                }
+            }
+            .sheet(isPresented: $showSettings) { SettingsView() }
+    }
+}
+
 struct ImportView: View {
     @Binding var path: [Route]
     @Environment(Workspace.self) private var workspace
@@ -52,33 +69,20 @@ struct ImportView: View {
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var showFileImporter = false
     @State private var showSettings = false
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
                 StepIndicator(current: .importPhotos)
                 hero
-                VStack(spacing: 12) {
-                    PhotosPicker(selection: $pickerItems, maxSelectionCount: 50, selectionBehavior: .ordered,
-                                 matching: .images, preferredItemEncoding: .current) {
-                        Label("Choose from Photos", systemImage: "photo.on.rectangle.angled")
-                            .font(.headline)
-                            .foregroundStyle(Theme.onAccent)
-                            .frame(maxWidth: .infinity, minHeight: 50)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.accent)
-                    .accessibilityIdentifier("import.photos")
-
-                    SecondaryButton(title: "Import from Files", symbol: "folder", identifier: "import.files") {
-                        showFileImporter = true
-                    }
-                }
+                importButtons
                 if workspace.isImporting {
                     ProgressView("Importing…")
                         .accessibilityIdentifier("import.progress")
                 }
                 if !workspace.images.isEmpty { importedSummary }
+                if dynamicTypeSize.isAccessibilitySize { heroDetail }
                 privacyNote
             }
             .frame(maxWidth: 560)
@@ -86,15 +90,7 @@ struct ImportView: View {
             .frame(maxWidth: .infinity)
         }
         .appBackground()
-        .navigationTitle("ExactSize")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
-                    .accessibilityIdentifier("import.settings")
-            }
-        }
-        .sheet(isPresented: $showSettings) { SettingsView() }
+        .modifier(ImportChrome(showSettings: $showSettings))
         .fileImporter(isPresented: $showFileImporter, allowedContentTypes: [.image], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls):
@@ -114,22 +110,49 @@ struct ImportView: View {
         }
     }
 
+    private var importButtons: some View {
+                VStack(spacing: 12) {
+                    PhotosPicker(selection: $pickerItems, maxSelectionCount: 50, selectionBehavior: .ordered,
+                                 matching: .images, preferredItemEncoding: .current) {
+                        Label("Choose from Photos", systemImage: "photo.on.rectangle.angled")
+                            .font(.headline)
+                            .foregroundStyle(Theme.onAccent)
+                            .frame(maxWidth: .infinity, minHeight: 50)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Theme.accent)
+                    .accessibilityIdentifier("import.photos")
+
+                    SecondaryButton(title: "Import from Files", symbol: "folder", identifier: "import.files") {
+                        showFileImporter = true
+                    }
+                }
+    }
+
+    /// At accessibility text sizes the icon is dropped and the explanation
+    /// moves below the buttons, so the import actions stay on screen.
     private var hero: some View {
         VStack(spacing: 14) {
-            Image(systemName: "arrow.down.right.and.arrow.up.left.square.fill")
-                .font(.system(size: 56, weight: .regular))
-                .foregroundStyle(Theme.accent)
-                .accessibilityHidden(true)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Image(systemName: "arrow.down.right.and.arrow.up.left.square.fill")
+                    .font(.system(size: 56, weight: .regular))
+                    .foregroundStyle(Theme.accent)
+                    .accessibilityHidden(true)
+            }
             Text("Make any photo fit")
                 .font(.largeTitle.weight(.bold))
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
-            Text("Upload rejected? Choose a size limit like 200 KB or exact dimensions, and ExactSize makes a copy that fits.")
-                .font(.body)
-                .foregroundStyle(Theme.secondaryText)
-                .multilineTextAlignment(.center)
+            if !dynamicTypeSize.isAccessibilitySize { heroDetail }
         }
         .padding(.vertical, 8)
+    }
+
+    private var heroDetail: some View {
+        Text("Upload rejected? Choose a size limit like 200 KB or exact dimensions, and ExactSize makes a copy that fits.")
+            .font(.body)
+            .foregroundStyle(Theme.secondaryText)
+            .multilineTextAlignment(.center)
     }
 
     private var importedSummary: some View {

@@ -13,6 +13,7 @@ import UIKit
 final class AccessibilityAuditTests: XCTestCase {
     enum Appearance: String { case light, dark }
     private var pinnedSize = false
+    private var loggedScreens: Set<String> = []
 
     override func setUp() {
         continueAfterFailure = true
@@ -47,7 +48,12 @@ final class AccessibilityAuditTests: XCTestCase {
                 print("AUDIT-EXEMPT[\(screen)]: \(issue.compactDescription) — \(reason)")
                 return true
             }
-            print("AUDIT[\(screen)]: \(issue.auditType) \(issue.compactDescription) — \(description)")
+            print("AUDIT[\(screen)]: \(issue.auditType) \(issue.compactDescription) — \(description) — \(issue.detailedDescription.replacingOccurrences(of: "\n", with: " ").prefix(300))")
+            if element == nil && issue.auditType == .contrast && !self.loggedScreens.contains(screen) {
+                // Unattributed findings can't be cropped, so log the whole screen once for inspection.
+                self.loggedScreens.insert(screen)
+                self.logCrop(app, frame: app.frame, tag: "\(screen)-fullscreen")
+            }
             if issue.auditType == .contrast, let frame = element?.frame {
                 self.logCrop(app, frame: frame, tag: "\(screen)-\(Int(frame.minX))-\(Int(frame.minY))")
             }

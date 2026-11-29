@@ -26,7 +26,7 @@ struct StepIndicator: View {
             HStack(spacing: 6) {
                 ForEach(Step.allCases) { step in
                     Capsule()
-                        .fill(step.rawValue <= current.rawValue ? Theme.accent : Theme.separator)
+                        .fill(step.rawValue <= current.rawValue ? Theme.accent : Theme.secondaryText.opacity(0.6))
                         .frame(height: 4)
                 }
             }

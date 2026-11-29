@@ -16,7 +16,8 @@ struct SettingsView: View {
                     LabeledContent("Version", value: AppEnvironment.appVersion)
                     Link("Support", destination: AppConfiguration.supportURL)
                     if let mail = URL(string: "mailto:\(AppConfiguration.supportEmail)") {
-                        Link("Email \(AppConfiguration.supportEmail)", destination: mail)
+                        Link("Email support", destination: mail)
+                            .accessibilityHint(AppConfiguration.supportEmail)
                     }
                 }
             }
