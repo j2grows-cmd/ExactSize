@@ -9,6 +9,14 @@ struct ImportedImage: Identifiable, Hashable, Sendable {
     let originalName: String
     let info: ImageInfo
 
+    /// The file name as words, for VoiceOver ("Mountain-Lake.jpg" → "Mountain Lake").
+    var readableName: String {
+        let stem = (originalName as NSString).deletingPathExtension
+        let words = stem.replacingOccurrences(of: "-", with: " ").replacingOccurrences(of: "_", with: " ")
+            .trimmingCharacters(in: .whitespaces)
+        return words.isEmpty ? "Photo" : words
+    }
+
     /// File name for outputs, e.g. "IMG_1234" becomes "IMG_1234-exactsize".
     var outputName: String {
         let stem = (originalName as NSString).deletingPathExtension

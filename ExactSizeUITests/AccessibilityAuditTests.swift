@@ -110,6 +110,13 @@ final class AccessibilityAuditTests: XCTestCase {
 
     func testSettingsLight() throws { let app = launch(seed: false); openSettings(app); try audit(app, screen: "settings-light") }
     func testSettingsDark() throws { let app = launch(appearance: .dark, seed: false); openSettings(app); try audit(app, screen: "settings-dark") }
+    func testHowItWorksLight() throws {
+        let app = launch(seed: false); openSettings(app)
+        app.buttons["settings.howItWorks"].tap()
+        XCTAssertTrue(app.navigationBars["How it works"].waitForExistence(timeout: 5))
+        try audit(app, screen: "howitworks-light")
+    }
+
     func testSettingsLargeText() throws { let app = launch(contentSize: largeText, seed: false); openSettings(app); try audit(app, screen: "settings-axxl") }
 
     private func launchOnboarding(appearance: Appearance) -> XCUIApplication {

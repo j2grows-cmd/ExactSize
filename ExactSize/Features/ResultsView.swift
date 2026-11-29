@@ -7,6 +7,7 @@ struct ResultsView: View {
     @Environment(Workspace.self) private var workspace
     @Environment(ErrorCenter.self) private var errors
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedID: UUID?
     @State private var showingAfter = true
     @State private var shareItems: ShareItems?
@@ -32,16 +33,23 @@ struct ResultsView: View {
                         comparison
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    ScrollView { detailColumn.padding(.bottom, 16) }
-                        .frame(width: 420)
+                    ScrollView {
+                        VStack(spacing: 16) {
+                            detailColumn
+                            if !dynamicTypeSize.pinsBottomBar { exportButtons }
+                        }
+                        .padding(.bottom, 16)
+                    }
+                    .frame(width: 420)
                 }
                 .padding()
             } else {
                 ScrollView {
                     VStack(spacing: 16) {
                         StepIndicator(current: .export)
-                        comparison.frame(height: 360)
+                        comparison.frame(height: dynamicTypeSize.isAccessibilitySize ? 280 : 360)
                         detailColumn
+                        if !dynamicTypeSize.pinsBottomBar { exportButtons }
                     }
                     .padding()
                 }
@@ -56,7 +64,9 @@ struct ResultsView: View {
                     .accessibilityIdentifier("results.startOver")
             }
         }
-        .safeAreaInset(edge: .bottom) { exportBar }
+        .safeAreaInset(edge: .bottom) {
+            if dynamicTypeSize.pinsBottomBar { BottomBar { exportButtons } }
+        }
         .sensoryFeedback(.success, trigger: workspace.completedRuns)
         .sensoryFeedback(.success, trigger: savedToPhotos)
         .sheet(item: $shareItems) { ShareSheet(items: $0.urls) }
@@ -166,6 +176,7 @@ struct ResultsView: View {
     private func detailCard(_ image: ImportedImage, _ result: BatchItemResult) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(image.originalName).font(.headline).lineLimit(2)
+                .accessibilityLabel(image.readableName)
             switch result {
             case .success(let output):
                 Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 8) {
@@ -224,7 +235,8 @@ struct ResultsView: View {
                             .frame(width: 48, height: 48)
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(row.image.originalName).font(.subheadline.weight(.medium)).lineLimit(1)
+                            Text(row.image.originalName).font(.subheadline.weight(.medium)).lineLimit(2)
+                                .accessibilityLabel(row.image.readableName)
                             Text(rowDetail(row.image, row.result)).font(.caption).foregroundStyle(Theme.secondaryText).monospacedDigit()
                         }
                         Spacer(minLength: 0)
@@ -265,23 +277,30 @@ struct ResultsView: View {
 
     // MARK: Export
 
-    private var exportBar: some View {
+    private var exportButtons: some View {
         let urls = workspace.successfulOutputs.map(\.outputURL)
         return VStack(spacing: 8) {
-            HStack(spacing: 8) {
-                SecondaryButton(title: "Photos", symbol: "photo.badge.plus", identifier: "export.photos") { saveToPhotos(urls) }
-                SecondaryButton(title: "Files", symbol: "folder", identifier: "export.files") { exportURLs = ExportURLs(urls: urls) }
-                SecondaryButton(title: "Share", symbol: "square.and.arrow.up", identifier: "export.share") { shareItems = ShareItems(urls: urls) }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { photosButton(urls); filesButton(urls); shareButton(urls) }
+                VStack(spacing: 8) { photosButton(urls); filesButton(urls); shareButton(urls) }
             }
             if urls.count > 1 {
                 SecondaryButton(title: "Share as ZIP", symbol: "doc.zipper", identifier: "export.zip") { shareZip(urls) }
             }
         }
         .disabled(urls.isEmpty || isSaving)
-        .padding(.horizontal)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity)
-        .background(.bar)
+    }
+
+    private func photosButton(_ urls: [URL]) -> some View {
+        SecondaryButton(title: "Photos", symbol: "photo.badge.plus", identifier: "export.photos") { saveToPhotos(urls) }
+    }
+
+    private func filesButton(_ urls: [URL]) -> some View {
+        SecondaryButton(title: "Files", symbol: "folder", identifier: "export.files") { exportURLs = ExportURLs(urls: urls) }
+    }
+
+    private func shareButton(_ urls: [URL]) -> some View {
+        SecondaryButton(title: "Share", symbol: "square.and.arrow.up", identifier: "export.share") { shareItems = ShareItems(urls: urls) }
     }
 
     private func saveToPhotos(_ urls: [URL]) {

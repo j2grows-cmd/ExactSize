@@ -10,6 +10,8 @@ import UIKit
 ///    scrolling content with a scroll-edge blur. Content scrolled beneath it is
 ///    covered, not low-contrast. The exemption applies only to elements whose
 ///    frame lies in the tab bar's region.
+///    The same applies to the app's own pinned bottom action bar (contrast
+///    findings only, and never for the bar's own controls).
 /// 2. **Inactive controls.** WCAG 1.4.3 exempts disabled UI components from
 ///    contrast requirements (for example a Save button before input is valid).
 /// 3. **System navigation-bar buttons (Dynamic Type only).** UIKit caps text
@@ -38,6 +40,19 @@ enum AuditPolicy {
             let occluded = tabBar.frame.insetBy(dx: 0, dy: -24).offsetBy(dx: 0, dy: -20)
             if occluded.intersects(frame) && frame.minY >= occluded.minY - frame.height / 2 {
                 return "occluded by the system tab bar (frame \(frame), bar \(tabBar.frame))"
+            }
+        }
+
+        // Same reasoning as the tab bar, for the app's own pinned action bar
+        // (`BottomBar`, identifier "bottomBar"): scroll content passing under
+        // its material is covered, not low-contrast. Never applies to the
+        // bar's own buttons and labels, which must pass on their own.
+        let bottomBar = app.otherElements["bottomBar"].firstMatch
+        if issue.auditType == .contrast, bottomBar.exists {
+            let barFrame = bottomBar.frame
+            let barLabels = Set(bottomBar.descendants(matching: .any).allElementsBoundByIndex.map(\.label))
+            if frame.midY >= barFrame.minY - 4 && !barLabels.contains(element.label) {
+                return "covered by the app's bottom action bar (frame \(frame), bar \(barFrame))"
             }
         }
 

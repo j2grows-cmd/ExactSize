@@ -6,20 +6,14 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("How ExactSize works") {
-                    howItWorks("gauge.with.dots.needle.33percent", "Size limits are exact",
-                               "Every saved file is measured. If a limit can't be met without ruining the photo, ExactSize tells you instead of guessing.")
-                    howItWorks("wand.and.rays", "Quality first",
-                               "JPEG and HEIC quality is lowered first, in small steps. Dimensions are reduced only when quality alone isn't enough.")
-                    howItWorks("lock.shield", "Originals are safe",
-                               "ExactSize works on private copies and never edits or deletes the photos in your library or files.")
-                    howItWorks("wifi.slash", "Completely offline",
-                               "No account, no uploads, no tracking. Working copies are deleted when you start over or reopen the app.")
+                Section {
+                    NavigationLink("How ExactSize works") { HowItWorksView() }
+                        .accessibilityIdentifier("settings.howItWorks")
+                    NavigationLink("Privacy policy") { PrivacyPolicyView() }
+                        .accessibilityIdentifier("settings.privacyPolicy")
                 }
                 Section("About") {
                     LabeledContent("Version", value: AppEnvironment.appVersion)
-                    NavigationLink("Privacy policy") { PrivacyPolicyView() }
-                        .accessibilityIdentifier("settings.privacyPolicy")
                     Link("Support", destination: AppConfiguration.supportURL)
                     if let mail = URL(string: "mailto:\(AppConfiguration.supportEmail)") {
                         Link("Email \(AppConfiguration.supportEmail)", destination: mail)
@@ -35,17 +29,24 @@ struct SettingsView: View {
             }
         }
     }
+}
 
-    private func howItWorks(_ symbol: String, _ title: String, _ detail: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol).foregroundStyle(Theme.accent).frame(width: 28).accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Text(detail).font(.footnote).foregroundStyle(Theme.secondaryText)
+struct HowItWorksView: View {
+    private let items: [(String, String)] = [
+        ("Size limits are exact", "Every saved file is measured. If a limit can't be met without ruining the photo, ExactSize tells you instead of guessing."),
+        ("Quality first", "JPEG and HEIC quality is lowered first, in small steps. Dimensions are reduced only when quality alone isn't enough."),
+        ("Originals are safe", "ExactSize works on private copies and never edits or deletes the photos in your library or files."),
+        ("Completely offline", "No account, no uploads, no tracking. Working copies are deleted when you start over or reopen the app.")
+    ]
+
+    var body: some View {
+        List {
+            ForEach(items, id: \.0) { item in
+                Section(item.0) { Text(item.1).font(.subheadline) }
             }
         }
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
+        .navigationTitle("How it works")
+        .accessibilityIdentifier("howItWorks.list")
     }
 }
 

@@ -18,45 +18,22 @@ struct StepIndicator: View {
     let current: Step
 
     var body: some View {
-        // At large accessibility text sizes the three labels can't share a
-        // row, so the indicator collapses to a single readable line.
-        ViewThatFits(in: .horizontal) {
-            fullRow
-            Text("Step \(current.rawValue) of 3: \(current.title)")
+        VStack(spacing: 8) {
+            Text("Step \(current.rawValue) of 3 · \(current.title)")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Theme.accent)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 6) {
+                ForEach(Step.allCases) { step in
+                    Capsule()
+                        .fill(step.rawValue <= current.rawValue ? Theme.accent : Theme.separator)
+                        .frame(height: 4)
+                }
+            }
+            .accessibilityHidden(true)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Step \(current.rawValue) of 3: \(current.title)")
-    }
-
-    private var fullRow: some View {
-        HStack(spacing: 8) {
-            ForEach(Step.allCases) { step in
-                let reached = step.rawValue <= current.rawValue
-                HStack(spacing: 6) {
-                    ZStack {
-                        Circle().fill(reached ? Theme.accent : Theme.elevatedSurface)
-                        Circle().strokeBorder(reached ? Color.clear : Theme.separator, lineWidth: 1)
-                        if step.rawValue < current.rawValue {
-                            Image(systemName: "checkmark").font(.caption2.weight(.bold)).foregroundStyle(Theme.onAccent)
-                        } else {
-                            Text("\(step.rawValue)").font(.caption.weight(.bold)).foregroundStyle(reached ? Theme.onAccent : Theme.secondaryText)
-                        }
-                    }
-                    .frame(width: 24, height: 24)
-                    Text(step.title)
-                        .font(.footnote.weight(step == current ? .semibold : .regular))
-                        .foregroundStyle(step == current ? Color.primary : Theme.secondaryText)
-                        .fixedSize()
-                }
-                if step != Step.allCases.last {
-                    Rectangle().fill(step.rawValue < current.rawValue ? Theme.accent : Theme.separator).frame(width: 24, height: 1)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity)
     }
 }
 
@@ -154,19 +131,39 @@ struct ChoiceChip: View {
         Button(action: action) {
             Text(title)
                 .font(.subheadline.weight(.semibold))
-                .monospacedDigit()
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .padding(.horizontal, 6)
-                .foregroundStyle(isSelected ? Theme.onAccent : Color.primary)
-                .background(isSelected ? Theme.accent : Theme.elevatedSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .foregroundStyle(isSelected ? Color.white : Color.primary)
+                .background(isSelected ? Theme.brandPrimary : Theme.elevatedSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(isSelected ? Color.clear : Theme.separator, lineWidth: 1))
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
         .accessibilityIdentifier(identifier ?? title)
+    }
+}
+
+/// Lays out equal-width items in rows (non-lazy, so every item reflows
+/// with Dynamic Type). Fewer columns at accessibility text sizes.
+struct ChipRows<Item: Identifiable, Content: View>: View {
+    let items: [Item]
+    @ViewBuilder let content: (Item) -> Content
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        let columns = dynamicTypeSize.isAccessibilitySize ? 2 : 3
+        let rows = stride(from: 0, to: items.count, by: columns).map { Array(items[$0..<min($0 + columns, items.count)]) }
+        VStack(spacing: 8) {
+            ForEach(rows.indices, id: \.self) { index in
+                HStack(spacing: 8) {
+                    ForEach(rows[index]) { item in content(item) }
+                    ForEach(0..<(columns - rows[index].count), id: \.self) { _ in Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
+                }
+            }
+        }
     }
 }
 
@@ -215,12 +212,49 @@ struct SecondaryButton: View {
         Button(action: action) {
             Label(title, systemImage: symbol)
                 .font(.subheadline.weight(.semibold))
+                .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.horizontal, 8)
         }
-        .buttonStyle(.bordered)
-        .tint(Theme.accent)
+        .buttonStyle(OutlinedButtonStyle())
         .accessibilityIdentifier(identifier ?? title)
     }
+}
+
+/// Accent text on an opaque surface with a hairline border. (The system
+/// bordered style tints its background with the accent, which drops text
+/// contrast below 4.5:1, especially over bar materials.)
+struct OutlinedButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(isEnabled ? Theme.accent : Theme.secondaryText)
+            .background(Theme.elevatedSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.separator, lineWidth: 1))
+            .opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
+/// Pins primary actions to the bottom at normal text sizes. At accessibility
+/// sizes the actions would cover most of the screen, so callers place them
+/// inline at the end of the content instead (see `pinsBottomBar`).
+struct BottomBar<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(spacing: 8) { content }
+            .padding(.horizontal)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
+            .background(.bar)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("bottomBar")
+    }
+}
+
+extension DynamicTypeSize {
+    var pinsBottomBar: Bool { !isAccessibilitySize }
 }
 
 extension View {

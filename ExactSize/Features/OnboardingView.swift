@@ -12,9 +12,9 @@ struct OnboardingView: View {
     }
 
     var pages: [Page] = [
-        Page(symbol: "arrow.down.right.and.arrow.up.left.square", title: "Welcome to \(AppConfiguration.displayName)", message: "When a website says your photo is too big, ExactSize makes a copy that fits: a file-size limit, exact dimensions or both."),
-        Page(symbol: "gauge.with.dots.needle.33percent", title: "Import, configure, export", message: "Pick photos, choose a limit such as 200 KB, and save or share the results. Every file is measured, not estimated."),
-        Page(symbol: "lock.shield", title: "Private and offline", message: "Everything happens on this device. Your originals are never changed, and there's no account or tracking."),
+        Page(symbol: "arrow.down.right.and.arrow.up.left.square", title: "Welcome to \(AppConfiguration.displayName)", message: "Photo rejected for being too big? ExactSize makes a copy that fits."),
+        Page(symbol: "gauge.with.dots.needle.33percent", title: "Import, configure, export", message: "Pick photos, choose a limit like 200 KB, then save or share. Every file is measured."),
+        Page(symbol: "lock.shield", title: "Private and offline", message: "Everything stays on this device. Originals are never changed."),
     ]
     var onFinish: () -> Void
 
@@ -36,7 +36,9 @@ struct OnboardingView: View {
                             .foregroundStyle(Theme.accent)
                             .accessibilityHidden(true)
                         Text(page.title).font(.title.weight(.bold)).multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                         Text(page.message).font(.body).foregroundStyle(Theme.secondaryText).multilineTextAlignment(.center)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding()
                     .accessibilityElement(children: .combine)

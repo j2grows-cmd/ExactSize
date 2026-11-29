@@ -141,7 +141,7 @@ struct ImportView: View {
                         FilePreview(url: image.url, maxPixel: 200, contentMode: .fill)
                             .frame(width: 64, height: 64)
                             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                            .accessibilityLabel(image.originalName)
+                            .accessibilityLabel(image.readableName)
                     }
                 }
             }

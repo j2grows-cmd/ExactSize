@@ -6,6 +6,7 @@ struct ConfigureView: View {
     @Binding var path: [Route]
     @Environment(Workspace.self) private var workspace
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Group {
@@ -16,8 +17,14 @@ struct ConfigureView: View {
                         PreviewColumn(path: $path)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    ScrollView { SettingsColumn().padding(.bottom, 16) }
-                        .frame(width: 420)
+                    ScrollView {
+                        VStack(spacing: 16) {
+                            SettingsColumn()
+                            if !dynamicTypeSize.pinsBottomBar { ProcessButton() }
+                        }
+                        .padding(.bottom, 16)
+                    }
+                    .frame(width: 420)
                 }
                 .padding()
             } else {
@@ -25,8 +32,9 @@ struct ConfigureView: View {
                     VStack(spacing: 16) {
                         StepIndicator(current: .configure)
                         PreviewColumn(path: $path)
-                            .frame(height: 360)
+                            .frame(height: dynamicTypeSize.isAccessibilitySize ? 280 : 360)
                         SettingsColumn()
+                        if !dynamicTypeSize.pinsBottomBar { ProcessButton() }
                     }
                     .padding()
                 }
@@ -35,7 +43,9 @@ struct ConfigureView: View {
         .appBackground()
         .navigationTitle("Configure")
         .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom) { ProcessBar() }
+        .safeAreaInset(edge: .bottom) {
+            if dynamicTypeSize.pinsBottomBar { BottomBar { ProcessButton() } }
+        }
         .overlay {
             if let progress = workspace.progress { ProcessingOverlay(progress: progress) }
         }
@@ -57,7 +67,7 @@ private struct PreviewColumn: View {
             if let image = workspace.selected {
                 HeroPreview(url: image.url, showsCheckerboard: image.info.hasAlpha)
                     .accessibilityElement()
-                    .accessibilityLabel("Preview of \(image.originalName)")
+                    .accessibilityLabel("Preview of \(image.readableName)")
                     .accessibilityIdentifier("configure.preview")
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -77,7 +87,7 @@ private struct PreviewColumn: View {
     private var thumbnails: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                ForEach(workspace.images) { image in
+                ForEach(Array(workspace.images.enumerated()), id: \.element.id) { index, image in
                     let isSelected = image.id == workspace.selected?.id
                     Button {
                         workspace.selectedID = image.id
@@ -89,7 +99,8 @@ private struct PreviewColumn: View {
                                 .strokeBorder(isSelected ? Theme.accent : Color.clear, lineWidth: 3))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(image.originalName)
+                    .accessibilityLabel("Photo \(index + 1) of \(workspace.images.count)")
+                    .accessibilityValue(image.readableName)
                     .accessibilityAddTraits(isSelected ? [.isSelected] : [])
                     .contextMenu {
                         Button(role: .destructive) { workspace.remove(image) } label: { Label("Remove", systemImage: "trash") }
@@ -123,6 +134,12 @@ private enum TargetChoice: Hashable {
     case custom
 }
 
+private struct TargetOption: Identifiable {
+    let id: String
+    let title: String
+    let choice: TargetChoice
+}
+
 private enum DimensionChoice: String, CaseIterable, Identifiable {
     case original, percentage, exact
     var id: String { rawValue }
@@ -148,7 +165,6 @@ private struct SettingsColumn: View {
     @State private var fitMode: FitMode = .fit
     @State private var didLoad = false
     @FocusState private var focusedField: Field?
-    @ScaledMetric(relativeTo: .subheadline) private var chipWidth: CGFloat = 92
 
     private enum Field { case custom, width, height }
 
@@ -174,13 +190,8 @@ private struct SettingsColumn: View {
 
     private var sizeCard: some View {
         SettingsCard(title: "Maximum file size", symbol: "gauge.with.dots.needle.33percent") {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: chipWidth), spacing: 8)], spacing: 8) {
-                ChoiceChip(title: "No limit", isSelected: targetChoice == .none, identifier: "target.none") { setTarget(.none) }
-                ForEach(SizeTarget.presets) { preset in
-                    ChoiceChip(title: preset.label, isSelected: targetChoice == .preset(preset.bytes),
-                               identifier: "target.\(preset.bytes)") { setTarget(.preset(preset.bytes)) }
-                }
-                ChoiceChip(title: "Custom", isSelected: targetChoice == .custom, identifier: "target.custom") { setTarget(.custom) }
+            ChipRows(items: targetOptions) { option in
+                ChoiceChip(title: option.title, isSelected: targetChoice == option.choice, identifier: option.id) { setTarget(option.choice) }
             }
             if targetChoice == .custom {
                 ViewThatFits(in: .horizontal) {
@@ -193,6 +204,12 @@ private struct SettingsColumn: View {
             }
             FooterNote(targetFooter).font(.footnote)
         }
+    }
+
+    private var targetOptions: [TargetOption] {
+        [TargetOption(id: "target.none", title: "No limit", choice: .none)]
+            + SizeTarget.presets.map { TargetOption(id: "target.\($0.bytes)", title: $0.label, choice: .preset($0.bytes)) }
+            + [TargetOption(id: "target.custom", title: "Custom", choice: .custom)]
     }
 
     private var customField: some View {
@@ -303,10 +320,10 @@ private struct SettingsColumn: View {
                 }
             } label: {
                 Label("Common sizes", systemImage: "list.bullet.rectangle")
+                    .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
-            .buttonStyle(.bordered)
-            .tint(Theme.accent)
+            .buttonStyle(OutlinedButtonStyle())
             .accessibilityIdentifier("dimensions.presets")
         }
     }
@@ -450,20 +467,14 @@ private struct SettingsColumn: View {
 
 // MARK: - Process
 
-private struct ProcessBar: View {
+private struct ProcessButton: View {
     @Environment(Workspace.self) private var workspace
 
     var body: some View {
-        VStack(spacing: 6) {
-            PrimaryButton(title: title, symbol: "wand.and.rays", identifier: "configure.process") {
-                workspace.process()
-            }
-            .disabled(workspace.images.isEmpty || workspace.isProcessing)
+        PrimaryButton(title: title, symbol: "wand.and.rays", identifier: "configure.process") {
+            workspace.process()
         }
-        .padding(.horizontal)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity)
-        .background(.bar)
+        .disabled(workspace.images.isEmpty || workspace.isProcessing)
     }
 
     private var title: String {
@@ -495,8 +506,7 @@ private struct ProcessingOverlay: View {
                 Button(role: .cancel) { workspace.cancel() } label: {
                     Text("Cancel").frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.bordered)
-                .tint(Theme.danger)
+                .buttonStyle(OutlinedButtonStyle())
                 .accessibilityIdentifier("processing.cancel")
             }
             .padding(24)
