@@ -1,3 +1,4 @@
+
 workflows:
   ios-testflight:
     name: ExactSize - TestFlight
@@ -12,30 +13,21 @@ workflows:
 
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: uk.co.j2grows.exactsize
+        bundle_identifier: com.j2grows.exactsize
 
       vars:
         APPLE_TEAM_ID: "98U55JP8YU"
         XCODE_PROJECT: "ExactSize.xcodeproj"
         XCODE_SCHEME: "ExactSize"
-        APP_STORE_APPLE_ID: "REPLACE_ME"
+        APP_STORE_APPLE_ID: "6840547041"
 
     scripts:
-      - name: Configure signing
-        script: xcode-project use-profiles
-
       - name: Resolve dependencies
         script: |
+          set -e
           xcodebuild -resolvePackageDependencies \
             -project "$XCODE_PROJECT" \
             -scheme "$XCODE_SCHEME"
-
-      - name: Check App Store Connect app ID
-        script: |
-          if [ "$APP_STORE_APPLE_ID" = "REPLACE_ME" ] || [ -z "$APP_STORE_APPLE_ID" ]; then
-            echo "Set APP_STORE_APPLE_ID in codemagic.yaml to ExactSize's Apple ID (App Store Connect > App Information > Apple ID)."
-            exit 1
-          fi
 
       - name: Increment build number
         script: |
@@ -46,8 +38,31 @@ workflows:
           agvtool new-version -all \
             "$(( ${LATEST:-0} + 1 ))"
 
+      - name: Configure signing
+        script: |
+          set -e
+          xcode-project use-profiles \
+            --project "$XCODE_PROJECT"
+
+      - name: Verify signing configuration
+        script: |
+          set -e
+
+          echo "Available signing identities:"
+          security find-identity -v -p codesigning
+
+          echo "Release signing settings:"
+          xcodebuild \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -showBuildSettings | grep -E \
+            'PRODUCT_BUNDLE_IDENTIFIER|PROVISIONING_PROFILE|DEVELOPMENT_TEAM|CODE_SIGN'
+
       - name: Build IPA
         script: |
+          set -e
           xcode-project build-ipa \
             --project "$XCODE_PROJECT" \
             --scheme "$XCODE_SCHEME"
