@@ -41,8 +41,10 @@ enum SampleImages {
             context.clear(CGRect(x: 0, y: 0, width: w, height: h))
             context.setFillColor(CGColor(red: 0.31, green: 0.27, blue: 0.9, alpha: 1))
             context.fillEllipse(in: CGRect(x: w * 0.15, y: h * 0.15, width: w * 0.7, height: h * 0.7))
-            context.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 0.9))
-            context.fill(CGRect(x: w * 0.42, y: h * 0.3, width: w * 0.16, height: h * 0.4))
+            // An amber disc inside the indigo one: a sticker-like graphic with
+            // transparency (no letter-like shapes for the audit's text detection).
+            context.setFillColor(CGColor(red: 0.96, green: 0.62, blue: 0.04, alpha: 1))
+            context.fillEllipse(in: CGRect(x: w * 0.35, y: h * 0.35, width: w * 0.3, height: h * 0.3))
             return context.makeImage()
         }
         let colors = [CGColor(red: 0.18, green: 0.2, blue: 0.55, alpha: 1), CGColor(red: 0.95, green: 0.62, blue: 0.45, alpha: 1)] as CFArray

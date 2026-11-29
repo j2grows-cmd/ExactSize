@@ -12,10 +12,8 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: AppEnvironment.appVersion)
                     Link("Support", destination: AppConfiguration.supportURL)
-                    if let mail = URL(string: "mailto:\(AppConfiguration.supportEmail)") {
-                        Link("Email support", destination: mail)
-                            .accessibilityHint(AppConfiguration.supportEmail)
-                    }
+                    LabeledContent("Email", value: AppConfiguration.supportEmail)
+                        .textSelection(.enabled)
                 }
             }
             .navigationTitle("Settings")
