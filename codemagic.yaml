@@ -12,13 +12,13 @@ workflows:
 
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: uk.co.j2grows.exactsize
+        bundle_identifier: com.j2grows.exactsize
 
       vars:
         APPLE_TEAM_ID: "98U55JP8YU"
         XCODE_PROJECT: "ExactSize.xcodeproj"
         XCODE_SCHEME: "ExactSize"
-        APP_STORE_APPLE_ID: "REPLACE_ME"
+        APP_STORE_APPLE_ID: "6840547041"
 
     scripts:
       - name: Configure signing
