@@ -48,8 +48,8 @@ No account, no subscription, no ads, no tracking, no uploads. Everything happens
 
 ## Keywords (100)
 
-`compress,resize,photo,image,KB,MB,reduce,file size,passport,upload,jpeg,heic,png,batch,shrink,dimensions`
-(98 characters; avoid repeating words already in name/subtitle if Apple flags length.)
+`compress,resize,photo,image,KB,MB,reduce,file size,passport,upload,jpeg,heic,batch,shrink,dimensions`
+(100 characters, the maximum.)
 
 ## What's New (1.0)
 

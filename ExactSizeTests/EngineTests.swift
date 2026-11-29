@@ -221,8 +221,11 @@ final class TargetSizeTests: XCTestCase {
             print("TARGET \(preset.label): \(onDisk) bytes, \(output.pixelSize), quality \(output.quality ?? -1)")
             XCTAssertEqual(onDisk, output.byteCount, "reported size is the real file size")
             XCTAssertLessThanOrEqual(onDisk, preset.bytes, preset.label)
-            // Quality-first: the result should use most of the allowance, not undershoot wildly.
-            XCTAssertGreaterThan(onDisk, preset.bytes / 3, "\(preset.label) used too little of the limit")
+            // Quality-first: when quality had to be limited, the result should use
+            // most of the allowance rather than undershoot wildly.
+            if output.quality != ImageProcessor.maximumQuality {
+                XCTAssertGreaterThan(onDisk, preset.bytes / 3, "\(preset.label) used too little of the limit")
+            }
             _ = try ImageInspector.inspect(output.outputURL)
         }
     }
@@ -453,7 +456,7 @@ final class MemoryTests: XCTestCase {
         // 48 MP: a full RGBA decode alone would need 192 MB.
         let url = directory.appendingPathComponent("huge.jpg")
         try autoreleasepool {
-            try TestImages.write(TestImages.noisy(width: 8000, height: 6000), type: .jpeg, to: url, quality: 0.85)
+            _ = try TestImages.write(TestImages.noisy(width: 8000, height: 6000), type: .jpeg, to: url, quality: 0.85)
         }
         var settings = ProcessingSettings()
         settings.resize = .exact(width: 1600, height: 1600, fit: .fit)

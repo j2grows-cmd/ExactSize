@@ -97,9 +97,16 @@ enum ZipArchive {
 
     static func dosDateTime(_ date: Date) -> (time: UInt16, date: UInt16) {
         let components = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day, .hour, .minute, .second], from: date)
-        let year = min(127, max(1980, components.year ?? 1980) - 1980)
-        let time = UInt16((components.hour ?? 0) << 11 | (components.minute ?? 0) << 5 | (components.second ?? 0) / 2)
-        let day = UInt16(year << 9 | (components.month ?? 1) << 5 | (components.day ?? 1))
+        let year: Int = min(127, max(1980, components.year ?? 1980) - 1980)
+        let month: Int = components.month ?? 1
+        let dayOfMonth: Int = components.day ?? 1
+        let hour: Int = components.hour ?? 0
+        let minute: Int = components.minute ?? 0
+        let second: Int = components.second ?? 0
+        let packedTime: Int = (hour << 11) | (minute << 5) | (second / 2)
+        let packedDate: Int = (year << 9) | (month << 5) | dayOfMonth
+        let time = UInt16(packedTime)
+        let day = UInt16(packedDate)
         return (time, day)
     }
 }
