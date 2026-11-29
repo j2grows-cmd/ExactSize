@@ -1,10 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @Environment(\.dismiss) private var dismiss
-
     var body: some View {
-        NavigationStack {
             Form {
                 Section {
                     NavigationLink("How ExactSize works") { HowItWorksView() }
@@ -23,12 +20,6 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }.accessibilityIdentifier("settings.done")
-                }
-            }
-        }
     }
 }
 

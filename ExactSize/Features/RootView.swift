@@ -4,6 +4,7 @@ import SwiftUI
 enum Route: Hashable {
     case configure
     case results
+    case settings
 }
 
 struct RootView: View {
@@ -19,6 +20,7 @@ struct RootView: View {
                     switch route {
                     case .configure: ConfigureView(path: $path)
                     case .results: ResultsView(path: $path)
+                    case .settings: SettingsView()
                     }
                 }
         }
@@ -46,7 +48,7 @@ struct RootView: View {
 // MARK: - Step 1: Import
 
 private struct ImportChrome: ViewModifier {
-    @Binding var showSettings: Bool
+    @Binding var path: [Route]
 
     func body(content: Content) -> some View {
         content
@@ -54,11 +56,10 @@ private struct ImportChrome: ViewModifier {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { showSettings = true } label: { Label("Settings", systemImage: "gearshape") }
+                    Button { path.append(.settings) } label: { Label("Settings", systemImage: "gearshape") }
                         .accessibilityIdentifier("import.settings")
                 }
             }
-            .sheet(isPresented: $showSettings) { SettingsView() }
     }
 }
 
@@ -68,7 +69,6 @@ struct ImportView: View {
     @Environment(ErrorCenter.self) private var errors
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var showFileImporter = false
-    @State private var showSettings = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
@@ -90,7 +90,7 @@ struct ImportView: View {
             .frame(maxWidth: .infinity)
         }
         .appBackground()
-        .modifier(ImportChrome(showSettings: $showSettings))
+        .modifier(ImportChrome(path: $path))
         .fileImporter(isPresented: $showFileImporter, allowedContentTypes: [.image], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls):

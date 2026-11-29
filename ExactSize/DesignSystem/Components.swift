@@ -52,7 +52,9 @@ struct FilePreview: View {
                     .aspectRatio(contentMode: contentMode)
                     .transition(.opacity)
             } else {
-                ProgressView()
+                // A quiet placeholder while decoding (a spinner in every
+                // thumbnail is noisy and low-contrast).
+                Rectangle().fill(Theme.elevatedSurface).accessibilityHidden(true)
             }
         }
         .task(id: url) {
