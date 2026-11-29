@@ -1,0 +1,518 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		J20000000000000000000101 /* J2Core in Frameworks */ = {isa = PBXBuildFile; productRef = J20000000000000000000E02 /* J2Core */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		J20000000000000000000C01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = J20000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = J20000000000000000000A01;
+			remoteInfo = ExactSize;
+		};
+		J20000000000000000000C02 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = J20000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = J20000000000000000000A01;
+			remoteInfo = ExactSize;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		J20000000000000000000201 /* ExactSize.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ExactSize.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		J20000000000000000000202 /* ExactSizeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ExactSizeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		J20000000000000000000203 /* ExactSizeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ExactSizeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		J20000000000000000000204 /* Configuration */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Configuration; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		J20000000000000000000301 /* ExactSize */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ExactSize; sourceTree = "<group>"; };
+		J20000000000000000000302 /* ExactSizeTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ExactSizeTests; sourceTree = "<group>"; };
+		J20000000000000000000303 /* ExactSizeUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ExactSizeUITests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		J20000000000000000000401 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				J20000000000000000000101 /* J2Core in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		J20000000000000000000402 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		J20000000000000000000403 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		J20000000000000000000501 = {
+			isa = PBXGroup;
+			children = (
+				J20000000000000000000301 /* ExactSize */,
+				J20000000000000000000302 /* ExactSizeTests */,
+				J20000000000000000000303 /* ExactSizeUITests */,
+				J20000000000000000000204 /* Configuration */,
+				J20000000000000000000502 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		J20000000000000000000502 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				J20000000000000000000201 /* ExactSize.app */,
+				J20000000000000000000202 /* ExactSizeTests.xctest */,
+				J20000000000000000000203 /* ExactSizeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		J20000000000000000000A01 /* ExactSize */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = J20000000000000000000F02 /* Build configuration list for PBXNativeTarget "ExactSize" */;
+			buildPhases = (
+				J20000000000000000000601 /* Sources */,
+				J20000000000000000000401 /* Frameworks */,
+				J20000000000000000000701 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				J20000000000000000000301 /* ExactSize */,
+			);
+			name = ExactSize;
+			packageProductDependencies = (
+				J20000000000000000000E02 /* J2Core */,
+			);
+			productName = ExactSize;
+			productReference = J20000000000000000000201 /* ExactSize.app */;
+			productType = "com.apple.product-type.application";
+		};
+		J20000000000000000000A02 /* ExactSizeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = J20000000000000000000F03 /* Build configuration list for PBXNativeTarget "ExactSizeTests" */;
+			buildPhases = (
+				J20000000000000000000602 /* Sources */,
+				J20000000000000000000402 /* Frameworks */,
+				J20000000000000000000702 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				J20000000000000000000D01 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				J20000000000000000000302 /* ExactSizeTests */,
+			);
+			name = ExactSizeTests;
+			packageProductDependencies = (
+			);
+			productName = ExactSizeTests;
+			productReference = J20000000000000000000202 /* ExactSizeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		J20000000000000000000A03 /* ExactSizeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = J20000000000000000000F04 /* Build configuration list for PBXNativeTarget "ExactSizeUITests" */;
+			buildPhases = (
+				J20000000000000000000603 /* Sources */,
+				J20000000000000000000403 /* Frameworks */,
+				J20000000000000000000703 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				J20000000000000000000D02 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				J20000000000000000000303 /* ExactSizeUITests */,
+			);
+			name = ExactSizeUITests;
+			packageProductDependencies = (
+			);
+			productName = ExactSizeUITests;
+			productReference = J20000000000000000000203 /* ExactSizeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		J20000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					J20000000000000000000A01 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					J20000000000000000000A02 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = J20000000000000000000A01;
+					};
+					J20000000000000000000A03 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = J20000000000000000000A01;
+					};
+				};
+			};
+			buildConfigurationList = J20000000000000000000F01 /* Build configuration list for PBXProject "ExactSize" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"en-GB",
+				Base,
+			);
+			mainGroup = J20000000000000000000501;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				J20000000000000000000E01 /* XCLocalSwiftPackageReference "Packages/J2Core" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = J20000000000000000000502 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				J20000000000000000000A01 /* ExactSize */,
+				J20000000000000000000A02 /* ExactSizeTests */,
+				J20000000000000000000A03 /* ExactSizeUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		J20000000000000000000701 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		J20000000000000000000702 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		J20000000000000000000703 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		J20000000000000000000601 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		J20000000000000000000602 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		J20000000000000000000603 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		J20000000000000000000D01 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = J20000000000000000000A01 /* ExactSize */;
+			targetProxy = J20000000000000000000C01 /* PBXContainerItemProxy */;
+		};
+		J20000000000000000000D02 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = J20000000000000000000A01 /* ExactSize */;
+			targetProxy = J20000000000000000000C02 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		J20000000000000000000B01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		J20000000000000000000B02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		J20000000000000000000B03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 98U55JP8YU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Configuration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ExactSize;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ExactSize saves the resized copies you choose to your photo library. Your original photos are never changed.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.j2grows.exactsize;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		J20000000000000000000B04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 98U55JP8YU;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Configuration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ExactSize;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.photography";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ExactSize saves the resized copies you choose to your photo library. Your original photos are never changed.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.j2grows.exactsize;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		J20000000000000000000B05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.j2grows.exactsizeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExactSize.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ExactSize";
+			};
+			name = Debug;
+		};
+		J20000000000000000000B06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.j2grows.exactsizeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ExactSize.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ExactSize";
+			};
+			name = Release;
+		};
+		J20000000000000000000B07 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.j2grows.exactsizeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ExactSize;
+			};
+			name = Debug;
+		};
+		J20000000000000000000B08 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.j2grows.exactsizeUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ExactSize;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		J20000000000000000000F01 /* Build configuration list for PBXProject "ExactSize" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				J20000000000000000000B01 /* Debug */,
+				J20000000000000000000B02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		J20000000000000000000F02 /* Build configuration list for PBXNativeTarget "ExactSize" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				J20000000000000000000B03 /* Debug */,
+				J20000000000000000000B04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		J20000000000000000000F03 /* Build configuration list for PBXNativeTarget "ExactSizeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				J20000000000000000000B05 /* Debug */,
+				J20000000000000000000B06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		J20000000000000000000F04 /* Build configuration list for PBXNativeTarget "ExactSizeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				J20000000000000000000B07 /* Debug */,
+				J20000000000000000000B08 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		J20000000000000000000E01 /* XCLocalSwiftPackageReference "Packages/J2Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/J2Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		J20000000000000000000E02 /* J2Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = J2Core;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = J20000000000000000000001 /* Project object */;
+}

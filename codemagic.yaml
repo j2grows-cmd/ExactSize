@@ -1,0 +1,63 @@
+workflows:
+  ios-testflight:
+    name: ExactSize - TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+
+    integrations:
+      app_store_connect: J2Intergration
+
+    environment:
+      xcode: latest
+
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: uk.co.j2grows.exactsize
+
+      vars:
+        APPLE_TEAM_ID: "98U55JP8YU"
+        XCODE_PROJECT: "ExactSize.xcodeproj"
+        XCODE_SCHEME: "ExactSize"
+        APP_STORE_APPLE_ID: "REPLACE_ME"
+
+    scripts:
+      - name: Configure signing
+        script: xcode-project use-profiles
+
+      - name: Resolve dependencies
+        script: |
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME"
+
+      - name: Check App Store Connect app ID
+        script: |
+          if [ "$APP_STORE_APPLE_ID" = "REPLACE_ME" ] || [ -z "$APP_STORE_APPLE_ID" ]; then
+            echo "Set APP_STORE_APPLE_ID in codemagic.yaml to ExactSize's Apple ID (App Store Connect > App Information > Apple ID)."
+            exit 1
+          fi
+
+      - name: Increment build number
+        script: |
+          set -e
+          LATEST=$(app-store-connect \
+            get-latest-testflight-build-number \
+            "$APP_STORE_APPLE_ID")
+          agvtool new-version -all \
+            "$(( ${LATEST:-0} + 1 ))"
+
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

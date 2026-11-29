@@ -1,0 +1,152 @@
+name: CI
+
+# Pushes to main, pull requests and manual runs. Feature-branch pushes are
+# covered by their pull request, so each change runs once (macOS minutes
+# count 10x on private repositories).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-linux:
+    name: Core package (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test J2Core
+        working-directory: Packages/J2Core
+        run: swift test --parallel
+
+  ios:
+    name: iOS ${{ matrix.os }} simulator
+    # macOS minutes are expensive: skip draft pull requests. Mark the PR
+    # "Ready for review" or run the workflow manually to build on macOS.
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: macos-15
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Latest iOS: full suite including the mandatory accessibility audit.
+          - os: "26"
+            audit: true
+          # Oldest runtime available on the runner (deployment target is iOS 17;
+          # no iOS 17 simulator runtime is installed on GitHub's macOS images).
+          - os: "18"
+            audit: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          # Newest stable Xcode on the runner (16.0 or later is required for the project format).
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Test J2Core (macOS)
+        if: matrix.os == '26'
+        working-directory: Packages/J2Core
+        run: swift test
+
+      - name: Pick simulator
+        id: sim
+        env:
+          OS_MAJOR: ${{ matrix.os }}
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, os, sys
+          data = json.load(sys.stdin)["devices"]
+          major = os.environ["OS_MAJOR"]
+          runtimes = sorted([r for r in data if "iOS-" + major + "-" in r], key=lambda r: [int(x) for x in r.split("iOS-")[-1].split("-")])
+          if not runtimes:
+              sys.exit("No iOS " + major + " simulator runtime installed")
+          for prefer_pro in (True, False):
+              for runtime in reversed(runtimes):
+                  for d in data[runtime]:
+                      if d["name"].startswith("iPhone") and d["isAvailable"] and ("Pro" in d["name"] or not prefer_pro):
+                          print(d["udid"]); sys.exit()
+          sys.exit("No iPhone simulator for iOS " + major)
+          ')
+          test -n "$UDID" || exit 1
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "--- Installed simulator runtimes ---"
+          xcrun simctl list runtimes
+          xcrun simctl list devices | grep "$UDID"
+
+      - name: Build for testing
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project ExactSize.xcodeproj \
+            -scheme ExactSize \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          echo "--- Compiler warnings in project sources ---"
+          grep -E "^/.*ExactSize.*: warning:" build.log | sort -u || echo "none"
+          grep -q "TEST BUILD SUCCEEDED\|BUILD SUCCEEDED" build.log
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project ExactSize.xcodeproj \
+            -scheme ExactSize \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            -only-testing:ExactSizeTests \
+            -resultBundlePath UnitTests.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee unit.log | grep -E "STRESS|Test Case .*(passed|failed|skipped)|error:|Executed|TEST (SUCCEEDED|FAILED)"
+
+      - name: UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project ExactSize.xcodeproj \
+            -scheme ExactSize \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            -only-testing:ExactSizeUITests \
+            -skip-testing:ExactSizeUITests/AccessibilityAuditTests \
+            -resultBundlePath UITests.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee ui.log | grep -E "STRESS|AUDIT|Test Case .*(passed|failed|skipped)|error:|Executed|TEST (SUCCEEDED|FAILED)"
+
+      # Mandatory gate. Every audit finding fails the build unless AuditPolicy
+      # records an evidence-based exemption (see ExactSizeUITests/AuditPolicy.swift and docs/ACCESSIBILITY.md).
+      - name: Accessibility audit
+        if: matrix.audit
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project ExactSize.xcodeproj \
+            -scheme ExactSize \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath DerivedData \
+            -only-testing:ExactSizeUITests/AccessibilityAuditTests \
+            -resultBundlePath AccessibilityAudit.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee audit.log | grep -E "AUDIT|Test Case .*(passed|failed)|error:|TEST (SUCCEEDED|FAILED)"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-ios${{ matrix.os }}
+          path: |
+            *.xcresult
+            *.log
+          retention-days: 7

@@ -1,0 +1,10 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+*.xcresult
+*.log
+Packages/*/Package.resolved
+__pycache__/
+*.pyc

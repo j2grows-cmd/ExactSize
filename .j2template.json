@@ -1,0 +1,44 @@
+{
+  "config": {
+    "appName": "ExactSize",
+    "brand": {
+      "accent": "#4F46E5",
+      "accentDark": "#A5B4FC",
+      "deep": "#1E1B4B",
+      "highlight": "#F59E0B",
+      "primary": "#312E81"
+    },
+    "bundleIdentifier": "uk.co.j2grows.exactsize",
+    "category": "photography",
+    "cloudKitContainer": "iCloud.uk.co.j2grows.exactsize",
+    "developmentTeam": "98U55JP8YU",
+    "displayName": "ExactSize",
+    "minimumIOS": "17.0",
+    "modules": {
+      "backup": false,
+      "charts": false,
+      "cloudkit": false,
+      "csv": false,
+      "notifications": false,
+      "onboarding": true,
+      "pdf": false,
+      "photos": false
+    },
+    "monetisation": {
+      "freeItemLimit": null,
+      "model": "free",
+      "premiumFeatures": [],
+      "products": [],
+      "subscriptionGroupName": "Pro"
+    },
+    "privacyPolicyURL": "https://j2grows.co.uk/exactsize/privacy",
+    "storesUserData": false,
+    "supportEmail": "support@j2grows.co.uk",
+    "supportURL": "https://j2grows.co.uk/exactsize",
+    "templateVersion": "0.1.0",
+    "termsOfUseURL": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+  },
+  "generator": "J2 iOS Template",
+  "templateCommit": "69e822dab553fb92f00a11b5ba4f35d3c0867653",
+  "templateVersion": "0.1.0"
+}
