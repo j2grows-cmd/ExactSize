@@ -4,7 +4,7 @@
 |---|---|
 | Name (30) | ExactSize |
 | Subtitle (30) | Resize photos to any KB limit |
-| Bundle ID | uk.co.j2grows.exactsize |
+| Bundle ID | com.j2grows.exactsize |
 | Price | £2.99 (Tier: UK £2.99), paid download, no in-app purchases |
 | Primary category | Photo & Video |
 | Secondary category | Utilities |

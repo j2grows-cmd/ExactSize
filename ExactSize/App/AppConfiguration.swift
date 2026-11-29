@@ -7,7 +7,7 @@ import J2Core
 enum AppConfiguration {
     static let appName = "ExactSize"
     static let displayName = "ExactSize"
-    static let bundleIdentifier = "uk.co.j2grows.exactsize"
+    static let bundleIdentifier = "com.j2grows.exactsize"
 
     static let supportEmail = "support@j2grows.co.uk"
     // Validated by the generator; force-unwrapping a literal is safe.

@@ -1,12 +1,12 @@
 # Codemagic (TestFlight)
 
 `codemagic.yaml` defines **ios-testflight** (template workflow, pointed at ExactSize): App Store Connect integration
-`J2Intergration`, automatic signing for `uk.co.j2grows.exactsize` (team `98U55JP8YU`), build number = latest TestFlight
+`J2Intergration`, automatic signing for `com.j2grows.exactsize` (team `98U55JP8YU`), build number = latest TestFlight
 build + 1, IPA build, upload to TestFlight (not App Store). Tests run in GitHub Actions (`.github/workflows/ci.yml`).
 
 ## One-time setup
 
-1. Apple Developer → Identifiers: register `uk.co.j2grows.exactsize`. No capabilities needed (no iCloud, no push,
+1. Apple Developer → Identifiers: register `com.j2grows.exactsize`. No capabilities needed (no iCloud, no push,
    no entitlements file).
 2. App Store Connect → New App: name ExactSize, bundle ID above, SKU `exactsize`, primary language English (UK).
    Set the price to £2.99 under Pricing and Availability.

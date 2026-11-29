@@ -1,13 +1,13 @@
 # ExactSize 1.0 — release readiness
 
-_29 November 2026. Branch `claude/brave-lovelace-jyx9fq`. Evidence is from GitHub Actions macOS runners
+_29 November 2026. Branch `main`. Evidence is from GitHub Actions macOS runners
 (Xcode latest stable, iPhone 16 Pro simulators on iOS 26 and iOS 18.6) unless stated._
 
 ## Verdict
 
-**Ready for TestFlight once three owner actions are done** (create the App Store Connect record, set
-`APP_STORE_APPLE_ID`, publish the privacy policy and support pages). **Not yet ready for App Store submission**:
-it still needs a physical-device pass (see "Not verified").
+**On TestFlight.** A Codemagic-signed build (`com.j2grows.exactsize`) is installed and running on the owner's iPhone.
+**Not yet ready for App Store submission**: CI must be green on `main` (including the accessibility audit), the
+privacy and support pages must be live, and the physical-device pass below must be done.
 
 ## Test evidence (CI, macOS simulator)
 
@@ -79,7 +79,6 @@ Real photographs compress far better than random noise, so they keep more pixels
 - Real-device memory under 50-photo batches and 48 MP originals (simulator footprint measured only).
 - iPad multitasking (Split View / Stage Manager) layouts; landscape on iPad. CI runs on iPhone simulators only.
 - VoiceOver walkthrough, Dynamic Type AX5, Reduce Motion, Increase Contrast by hand.
-- Codemagic signed build and TestFlight upload (needs the App Store Connect app record and Apple ID; not run).
 - Acceptance by real size-limited upload forms.
 
 ## Remaining risks
@@ -95,11 +94,12 @@ Real photographs compress far better than random noise, so they keep more pixels
 6. **Accessibility audit heuristic on iOS 26** flagged Dynamic Type on scrolling content inconsistently in the sibling
    AquaJournal app; ExactSize fixed every attributable finding rather than adding exemptions.
 
-## Owner actions before TestFlight
+## Owner actions before App Store submission
 
-1. Register `uk.co.j2grows.exactsize`, create the App Store Connect app (£2.99, Photo & Video).
-2. Put the app's Apple ID into `codemagic.yaml` (`APP_STORE_APPLE_ID`) and start **ios-testflight** in Codemagic.
-3. Publish `docs/PRIVACY_POLICY.md` at the privacy URL and a support page; confirm the support email.
+Done: App ID `com.j2grows.exactsize` registered, App Store Connect record created, `APP_STORE_APPLE_ID` set,
+Codemagic signed build uploaded to TestFlight and installed on an iPhone.
+
+1. Get a fully green CI run on `main`, including the accessibility audit.
+2. Publish `docs/PRIVACY_POLICY.md` at the privacy URL and a support page; confirm the support email.
+3. Do the physical-device pass in `RELEASE_CHECKLIST.md` on the TestFlight build.
 4. Capture screenshots per `docs/SCREENSHOTS.md`; fill metadata from `docs/APP_STORE_LISTING.md`.
-5. Merge to `main` after review (the repository's default branch is currently this feature branch, because the
-   repository was empty; consider creating `main` from it and making that the default).

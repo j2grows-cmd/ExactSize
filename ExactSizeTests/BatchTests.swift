@@ -213,7 +213,7 @@ final class WorkspaceTests: XCTestCase {
 
 final class ConfigurationTests: XCTestCase {
     func testIdentifiersAreConsistent() {
-        XCTAssertEqual(AppConfiguration.bundleIdentifier, "uk.co.j2grows.exactsize")
+        XCTAssertEqual(AppConfiguration.bundleIdentifier, "com.j2grows.exactsize")
         XCTAssertEqual(Bundle.main.bundleIdentifier, AppConfiguration.bundleIdentifier, "AppConfiguration must match PRODUCT_BUNDLE_IDENTIFIER")
     }
 

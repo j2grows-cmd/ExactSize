@@ -8,9 +8,9 @@
       "highlight": "#F59E0B",
       "primary": "#312E81"
     },
-    "bundleIdentifier": "uk.co.j2grows.exactsize",
+    "bundleIdentifier": "com.j2grows.exactsize",
     "category": "photography",
-    "cloudKitContainer": "iCloud.uk.co.j2grows.exactsize",
+    "cloudKitContainer": "iCloud.com.j2grows.exactsize",
     "developmentTeam": "98U55JP8YU",
     "displayName": "ExactSize",
     "minimumIOS": "17.0",
