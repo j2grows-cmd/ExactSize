@@ -36,7 +36,12 @@ final class AppEnvironment {
         workspace = Workspace()
         #if DEBUG
         if testing && LaunchArguments.contains(LaunchArguments.seedDemoData) {
-            workspace.add(SampleImages.make())
+            // Generated off the main thread so launch stays instant.
+            let workspace = workspace
+            Task {
+                let samples = await Task.detached(priority: .userInitiated) { SampleImages.make() }.value
+                workspace.add(samples)
+            }
         }
         #endif
     }

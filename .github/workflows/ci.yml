@@ -111,7 +111,7 @@ jobs:
             -derivedDataPath DerivedData \
             -only-testing:ExactSizeTests \
             -resultBundlePath UnitTests.xcresult \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | tee unit.log | grep -E "STRESS|Test Case .*(passed|failed|skipped)|error:|Executed|TEST (SUCCEEDED|FAILED)"
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee unit.log | grep -E "STRESS|TARGET|MEMORY|FORMATS|Test Case .*(passed|failed|skipped)|error:|Executed|TEST (SUCCEEDED|FAILED)"
 
       - name: UI tests
         run: |

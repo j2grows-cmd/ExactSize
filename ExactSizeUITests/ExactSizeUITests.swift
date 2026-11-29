@@ -48,7 +48,10 @@ final class ExactSizeUITests: XCTestCase {
         let app = launch()
         let info = app.descendants(matching: .any)["configure.originalInfo"]
         XCTAssertTrue(info.waitForExistence(timeout: 5))
-        XCTAssertTrue(info.label.contains("2268 by 3024"), info.label)
+        // VoiceOver labels use localised number formatting ("2,268" in English).
+        let digits = info.label.replacingOccurrences(of: ",", with: "").replacingOccurrences(of: "\u{202F}", with: "")
+            .replacingOccurrences(of: ".", with: "").replacingOccurrences(of: " ", with: " ")
+        XCTAssertTrue(digits.contains("2268 by 3024"), info.label)
         XCTAssertTrue(info.label.contains("JPEG"), info.label)
     }
 

@@ -25,6 +25,10 @@ struct RootView: View {
         .onAppear {
             if !workspace.images.isEmpty && path.isEmpty { path = [.configure] }
         }
+        .onChange(of: workspace.images.isEmpty) { _, isEmpty in
+            // Imported photos (from any source) move the flow on to Configure.
+            if !isEmpty && path.isEmpty { path = [.configure] }
+        }
         .fullScreenCover(isPresented: Binding(
             get: { !hasCompletedOnboarding && !LaunchArguments.contains(LaunchArguments.skipOnboarding) },
             set: { if !$0 { hasCompletedOnboarding = true } }
