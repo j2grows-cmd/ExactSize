@@ -12,8 +12,9 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("Version", value: AppEnvironment.appVersion)
                     Link("Support", destination: AppConfiguration.supportURL)
+                    // Plain row, like Version: `.textSelection` made the audit report
+                    // partial Dynamic Type support for this row.
                     LabeledContent("Email", value: AppConfiguration.supportEmail)
-                        .textSelection(.enabled)
                 }
             }
             .navigationTitle("Settings")
