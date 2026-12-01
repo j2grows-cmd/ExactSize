@@ -58,6 +58,7 @@ final class MarketingCaptureTests: XCTestCase {
     /// 3 – Resize with Precision. Exact 600 × 600 (passport / ID preset).
     func test03ExactDimensions() throws {
         let app = launch(seed: "hero")
+        selectTarget("target.200000", in: app)
         position(app.descendants(matching: .any)["dimensions.mode"].firstMatch, atFraction: 0.4, in: app)
         app.buttons["Exact"].tap()
         let presets = app.buttons["dimensions.presets"]
@@ -79,6 +80,7 @@ final class MarketingCaptureTests: XCTestCase {
     func test04Formats() throws {
         let app = launch(seed: "hero")
         // The picker's identifier is shared by its segments, so frames come from the segments themselves.
+        selectTarget("target.200000", in: app)
         let picker = app.descendants(matching: .any)["format.picker"].firstMatch
         position(picker, atFraction: 0.5, in: app)
         let segments = ["JPEG", "PNG", "HEIC"].map { app.buttons[$0].firstMatch }.filter(\.exists)
@@ -170,7 +172,8 @@ final class MarketingCaptureTests: XCTestCase {
             if abs(delta) < 20 { break }
             let step = max(-area.height * 0.4, min(area.height * 0.4, delta))
             let origin = app.coordinate(withNormalizedOffset: .zero)
-            let x = area.maxX - min(30, area.width * 0.1)
+            // The 16 pt margin beside the cards holds no controls, so a drag can't tap anything.
+            let x = area.minX + 6
             let start = origin.withOffset(CGVector(dx: x, dy: area.midY + step / 2))
             let end = origin.withOffset(CGVector(dx: x, dy: area.midY - step / 2))
             let before = element.frame.minY
@@ -213,7 +216,7 @@ final class MarketingCaptureTests: XCTestCase {
         ]
         if let first = frames.first {
             let union = frames.dropFirst().reduce(first) { $0.union($1) }
-                .insetBy(dx: -16, dy: -16)
+                .insetBy(dx: -16, dy: -22)
                 .intersection(window)
             metadata["callout"] = [union.minX * scale, union.minY * scale, union.width * scale, union.height * scale]
         }

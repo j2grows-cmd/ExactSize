@@ -368,11 +368,14 @@ def compose_screenshot(capture: Capture, headline: str, support: str, size: tupl
     hf = font("display", headline_size)
     lines = wrap_balanced(headline, hf, W - 2 * side, 2) or [headline]
     line_h = headline_size * 1.08
+    # Every screenshot reserves the same text height; shorter headlines are centred in it.
+    reserved_top = top
+    top += (headline_lines - len(lines)) * line_h / 2
     hbox = draw_text_centered(draw, lines, hf, W / 2, top, line_h, WHITE)
-    support_top = top + headline_lines * line_h + 30 * unit
+    support_top = top + len(lines) * line_h + 30 * unit
     sf = font("text", support_size)
     sbox = draw_text_centered(draw, [support], sf, W / 2, support_top, support_size * 1.2, LAVENDER)
-    text_bottom = support_top + support_size * 1.25
+    text_bottom = reserved_top + headline_lines * line_h + 30 * unit + support_size * 1.25
 
     # Device: as large as fits, fully visible, centred.
     gap = 100 * unit
