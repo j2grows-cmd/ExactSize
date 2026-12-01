@@ -184,6 +184,7 @@ struct ImportView: View {
             Image(systemName: "lock.shield").foregroundStyle(Theme.accent)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityIdentifier("import.privacyNote")
     }
 
     private func importPhotos(_ items: [PhotosPickerItem]) async {

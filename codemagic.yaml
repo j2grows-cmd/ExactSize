@@ -76,3 +76,28 @@ workflows:
         auth: integration
         submit_to_testflight: true
         submit_to_app_store: false
+
+  # App Store marketing assets: builds the app for the simulator, captures the
+  # six screens on an iPhone 6.9-inch and an iPad 13-inch simulator with
+  # deterministic demo photos, composites screenshots, header and search
+  # artwork, validates them and packages a ZIP. No signing or App Store
+  # Connect access needed. Start it manually: Codemagic > ExactSize >
+  # "ExactSize - App Store assets" > Start new build.
+  app-store-assets:
+    name: ExactSize - App Store assets
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Generate, validate and package App Store assets
+        script: |
+          set -e
+          scripts/marketing/generate-app-store-assets.sh
+
+    artifacts:
+      - marketing/app-store/en-GB/ExactSize-AppStore-Assets.zip
+      - marketing/app-store/en-GB/preview/contact-sheet.png
+      - build/marketing/*.log

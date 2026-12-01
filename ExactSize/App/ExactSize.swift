@@ -42,6 +42,13 @@ final class AppEnvironment {
                 let samples = await Task.detached(priority: .userInitiated) { SampleImages.make() }.value
                 workspace.add(samples)
             }
+        } else if testing, let name = LaunchArguments.value(for: LaunchArguments.seedMarketing),
+                  let set = MarketingSamples.SampleSet(rawValue: name) {
+            let workspace = workspace
+            Task {
+                let samples = await Task.detached(priority: .userInitiated) { MarketingSamples.make(set) }.value
+                workspace.add(samples)
+            }
         }
         #endif
     }

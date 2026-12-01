@@ -123,6 +123,7 @@ jobs:
             -derivedDataPath DerivedData \
             -only-testing:ExactSizeUITests \
             -skip-testing:ExactSizeUITests/AccessibilityAuditTests \
+            -skip-testing:ExactSizeUITests/MarketingCaptureTests \
             -resultBundlePath UITests.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee ui.log | grep -E "STRESS|AUDIT|Test Case .*(passed|failed|skipped)|error:|Executed|TEST (SUCCEEDED|FAILED)"
 

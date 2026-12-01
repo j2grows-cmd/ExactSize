@@ -1,0 +1,48 @@
+name: App Store assets
+
+# Same pipeline as Codemagic's "ExactSize - App Store assets" workflow.
+# Runs manually (Actions > App Store assets > Run workflow) and when the
+# capture or compositing code changes.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/marketing/**
+      - ExactSizeUITests/MarketingCaptureTests.swift
+      - ExactSize/App/MarketingSamples.swift
+      - .github/workflows/marketing-assets.yml
+
+concurrency:
+  group: marketing-assets-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    name: Generate App Store assets
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+
+      - name: Generate, validate and package
+        run: scripts/marketing/generate-app-store-assets.sh
+
+      - name: Upload assets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExactSize-AppStore-Assets
+          path: |
+            marketing/app-store/en-GB/
+            build/marketing/captures/
+            build/marketing/*.log
+          retention-days: 14

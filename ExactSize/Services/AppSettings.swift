@@ -16,6 +16,8 @@ enum LaunchArguments {
     static let seedDemoData = "-J2SeedDemoData"
     static let skipOnboarding = "-J2SkipOnboarding"
     static let appearance = "-J2Appearance"
+    /// `-J2SeedMarketing hero|batch`: App Store capture photos (DEBUG only).
+    static let seedMarketing = "-J2SeedMarketing"
 
     static func contains(_ argument: String) -> Bool {
         #if DEBUG

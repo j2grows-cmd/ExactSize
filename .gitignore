@@ -8,3 +8,4 @@ DerivedData/
 Packages/*/Package.resolved
 __pycache__/
 *.pyc
+build/
