@@ -15,18 +15,20 @@ Apple scales these down for smaller devices.
 
 ## Shot list
 
-| # | Screen | Set-up | Caption |
-|---|---|---|---|
-| 1 | Configure | A real portrait photo, 200 KB selected | **Make any photo fit** — choose a size limit |
-| 2 | Results (After) | Same photo processed | **Exact, not estimated** — 4.8 MB → 196 KB |
-| 3 | Configure, Exact | Passport / ID preset, Crop to fill | **Exact pixels** — passport, profile, HD |
-| 4 | Results list | Batch of 6 | **Whole batches at once** — save or share as ZIP |
-| 5 | Import | Empty state | **Private and offline** — originals never touched |
-| 6 | Dark mode Configure | Any | **Looks great in dark mode** |
+| # | Screen | Set-up | Headline | Supporting text |
+|---|---|---|---|---|
+| 1 | Results (After) | A real portrait photo processed to 200 KB (e.g. 4.8 MB → 196 KB) | **Perfect Size. Every Time.** | Your precision image toolkit. |
+| 2 | Configure, Size | Same photo, 200 KB limit selected | **Compress to Your Target Size** | Choose your desired KB or MB. |
+| 3 | Configure, Exact | Passport / ID preset (600 × 600), Crop to fill | **Resize with Precision** | Take control of image dimensions. |
+| 4 | Configure, Format | Scrolled to the Format card, JPEG / PNG / HEIC visible | **Convert Image Formats** | Save in the format you need. |
+| 5 | Import | Empty state, privacy note visible | **Your Photos Stay Private** | On-device image processing. |
+| 6 | Results list | Batch of 6 | **Pay Once. Yours Forever.** | No subscriptions or adverts. |
 
 iPad: use the side-by-side Configure and Results layouts (preview left, settings right).
 
 ## Style
 
-Indigo (#4F46E5) caption band at the top, white SF Pro Display Bold captions, device frame optional. Keep captions
-under 30 characters. No pricing claims in screenshots.
+Indigo (#4F46E5) caption band at the top: headline in white SF Pro Display Bold, supporting text below it in white
+SF Pro Text Regular at about 60% of the headline size. Device frame optional. Keep headlines under 30 characters and
+supporting text under 35. No prices or price comparisons in screenshots ("Pay once" describes the business model and
+is fine; "£2.99" or "cheaper than…" is not).
