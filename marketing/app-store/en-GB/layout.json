@@ -1,0 +1,769 @@
+{
+  "screenshots": {
+    "screenshots/iphone/6.9-inch/01-perfect-size.png": {
+      "size": [
+        1320,
+        2868
+      ],
+      "headline": [
+        324.0,
+        178.0,
+        995.0,
+        412.44
+      ],
+      "support": [
+        244.0,
+        447.88,
+        1075.0,
+        505.88
+      ],
+      "device": [
+        150,
+        610,
+        1168,
+        2747
+      ],
+      "callout": [
+        106,
+        1768,
+        1212,
+        2084
+      ],
+      "headlineLines": [
+        "Perfect Size.",
+        "Every Time."
+      ]
+    },
+    "screenshots/iphone/6.9-inch/02-target-size.png": {
+      "size": [
+        1320,
+        2868
+      ],
+      "headline": [
+        218.0,
+        180.0,
+        1101.0,
+        413.44
+      ],
+      "support": [
+        211.0,
+        447.88,
+        1109.0,
+        505.88
+      ],
+      "device": [
+        150,
+        610,
+        1168,
+        2747
+      ],
+      "callout": [
+        146,
+        1778,
+        1172,
+        2457
+      ],
+      "headlineLines": [
+        "Compress to",
+        "Your Target Size"
+      ]
+    },
+    "screenshots/iphone/6.9-inch/03-precise-dimensions.png": {
+      "size": [
+        1320,
+        2868
+      ],
+      "headline": [
+        97.0,
+        241.72,
+        1223.0,
+        329.72
+      ],
+      "support": [
+        162.0,
+        384.16,
+        1158.0,
+        442.16
+      ],
+      "device": [
+        150,
+        610,
+        1168,
+        2747
+      ],
+      "callout": [
+        146,
+        1605,
+        1172,
+        2399
+      ],
+      "headlineLines": [
+        "Resize with Precision"
+      ]
+    },
+    "screenshots/iphone/6.9-inch/04-image-formats.png": {
+      "size": [
+        1320,
+        2868
+      ],
+      "headline": [
+        268.0,
+        180.0,
+        1051.0,
+        393.44
+      ],
+      "support": [
+        245.0,
+        447.88,
+        1074.0,
+        505.88
+      ],
+      "device": [
+        150,
+        610,
+        1168,
+        2747
+      ],
+      "callout": [
+        156,
+        1645,
+        1162,
+        1964
+      ],
+      "headlineLines": [
+        "Convert Image",
+        "Formats"
+      ]
+    },
+    "screenshots/iphone/6.9-inch/05-private.png": {
+      "size": [
+        1320,
+        2868
+      ],
+      "headline": [
+        332.0,
+        182.0,
+        988.0,
+        412.44
+      ],
+      "support": [
+        235.0,
+        447.88,
+        1085.0,
+        505.88
+      ],
+      "device": [
+        150,
+        610,
+        1168,
+        2747
+      ],
+      "callout": [
+        110,
+        1794,
+        1211,
+        1990
+      ],
+      "headlineLines": [
+        "Your Photos",
+        "Stay Private"
+      ]
+    },
+    "screenshots/iphone/6.9-inch/06-pay-once.png": {
+      "size": [
+        1320,
+        2868
+      ],
+      "headline": [
+        272.0,
+        180.0,
+        1048.0,
+        393.44
+      ],
+      "support": [
+        250.0,
+        447.88,
+        1069.0,
+        504.88
+      ],
+      "device": [
+        150,
+        610,
+        1168,
+        2747
+      ],
+      "callout": [
+        146,
+        1578,
+        1172,
+        2650
+      ],
+      "headlineLines": [
+        "Pay Once.",
+        "Yours Forever."
+      ]
+    },
+    "screenshots/iphone/6.3-inch/01-perfect-size.png": {
+      "size": [
+        1206,
+        2622
+      ],
+      "headline": [
+        295.0,
+        162.04545454545456,
+        910.0,
+        377.47927272727276
+      ],
+      "support": [
+        217.0,
+        409.3221818181819,
+        988.0,
+        462.3221818181819
+      ],
+      "device": [
+        137,
+        557,
+        1069,
+        2512
+      ],
+      "callout": [
+        97,
+        1617,
+        1108,
+        1905
+      ],
+      "headlineLines": [
+        "Perfect Size.",
+        "Every Time."
+      ]
+    },
+    "screenshots/iphone/6.3-inch/02-target-size.png": {
+      "size": [
+        1206,
+        2622
+      ],
+      "headline": [
+        196.0,
+        164.04545454545456,
+        1009.0,
+        378.47927272727276
+      ],
+      "support": [
+        186.0,
+        409.3221818181819,
+        1019.0,
+        462.3221818181819
+      ],
+      "device": [
+        137,
+        557,
+        1069,
+        2512
+      ],
+      "callout": [
+        134,
+        1625,
+        1071,
+        2245
+      ],
+      "headlineLines": [
+        "Compress to",
+        "Your Target Size"
+      ]
+    },
+    "screenshots/iphone/6.3-inch/03-precise-dimensions.png": {
+      "size": [
+        1206,
+        2622
+      ],
+      "headline": [
+        85.0,
+        220.26236363636366,
+        1120.0,
+        301.26236363636366
+      ],
+      "support": [
+        142.0,
+        351.1052727272728,
+        1063.0,
+        404.1052727272728
+      ],
+      "device": [
+        137,
+        557,
+        1069,
+        2512
+      ],
+      "callout": [
+        134,
+        1467,
+        1071,
+        2193
+      ],
+      "headlineLines": [
+        "Resize with Precision"
+      ]
+    },
+    "screenshots/iphone/6.3-inch/04-image-formats.png": {
+      "size": [
+        1206,
+        2622
+      ],
+      "headline": [
+        243.0,
+        164.04545454545456,
+        963.0,
+        359.47927272727276
+      ],
+      "support": [
+        218.0,
+        409.3221818181819,
+        988.0,
+        462.3221818181819
+      ],
+      "device": [
+        137,
+        557,
+        1069,
+        2512
+      ],
+      "callout": [
+        143,
+        1504,
+        1062,
+        1795
+      ],
+      "headlineLines": [
+        "Convert Image",
+        "Formats"
+      ]
+    },
+    "screenshots/iphone/6.3-inch/05-private.png": {
+      "size": [
+        1206,
+        2622
+      ],
+      "headline": [
+        301.0,
+        165.04545454545456,
+        905.0,
+        377.47927272727276
+      ],
+      "support": [
+        210.0,
+        409.3221818181819,
+        996.0,
+        462.3221818181819
+      ],
+      "device": [
+        137,
+        557,
+        1069,
+        2512
+      ],
+      "callout": [
+        101,
+        1640,
+        1107,
+        1819
+      ],
+      "headlineLines": [
+        "Your Photos",
+        "Stay Private"
+      ]
+    },
+    "screenshots/iphone/6.3-inch/06-pay-once.png": {
+      "size": [
+        1206,
+        2622
+      ],
+      "headline": [
+        246.0,
+        164.04545454545456,
+        960.0,
+        359.47927272727276
+      ],
+      "support": [
+        221.0,
+        409.3221818181819,
+        984.0,
+        461.3221818181819
+      ],
+      "device": [
+        137,
+        557,
+        1069,
+        2512
+      ],
+      "callout": [
+        134,
+        1442,
+        1072,
+        2422
+      ],
+      "headlineLines": [
+        "Pay Once.",
+        "Yours Forever."
+      ]
+    },
+    "screenshots/ipad/13-inch/01-perfect-size.png": {
+      "size": [
+        2064,
+        2752
+      ],
+      "headline": [
+        389.0,
+        150.74198047419804,
+        1675.0,
+        256.74198047419804
+      ],
+      "support": [
+        622.0,
+        290.88675034867504,
+        1442.0,
+        346.88675034867504
+      ],
+      "device": [
+        201,
+        448,
+        1862,
+        2635
+      ],
+      "callout": [
+        1088,
+        599,
+        1862,
+        814
+      ],
+      "headlineLines": [
+        "Perfect Size. Every Time."
+      ]
+    },
+    "screenshots/ipad/13-inch/02-target-size.png": {
+      "size": [
+        2064,
+        2752
+      ],
+      "headline": [
+        255.0,
+        150.74198047419804,
+        1809.0,
+        257.74198047419804
+      ],
+      "support": [
+        590.0,
+        290.88675034867504,
+        1473.0,
+        346.88675034867504
+      ],
+      "device": [
+        201,
+        448,
+        1862,
+        2635
+      ],
+      "callout": [
+        1115,
+        611,
+        1834,
+        1074
+      ],
+      "headlineLines": [
+        "Compress to Your Target Size"
+      ]
+    },
+    "screenshots/ipad/13-inch/03-precise-dimensions.png": {
+      "size": [
+        2064,
+        2752
+      ],
+      "headline": [
+        479.0,
+        150.74198047419804,
+        1584.0,
+        237.74198047419804
+      ],
+      "support": [
+        539.0,
+        290.88675034867504,
+        1524.0,
+        346.88675034867504
+      ],
+      "device": [
+        201,
+        448,
+        1862,
+        2635
+      ],
+      "callout": [
+        1115,
+        1203,
+        1834,
+        1744
+      ],
+      "headlineLines": [
+        "Resize with Precision"
+      ]
+    },
+    "screenshots/ipad/13-inch/04-image-formats.png": {
+      "size": [
+        2064,
+        2752
+      ],
+      "headline": [
+        421.0,
+        152.74198047419804,
+        1643.0,
+        257.74198047419804
+      ],
+      "support": [
+        623.0,
+        290.88675034867504,
+        1441.0,
+        346.88675034867504
+      ],
+      "device": [
+        201,
+        448,
+        1862,
+        2635
+      ],
+      "callout": [
+        1122,
+        1363,
+        1828,
+        1579
+      ],
+      "headlineLines": [
+        "Convert Image Formats"
+      ]
+    },
+    "screenshots/ipad/13-inch/05-private.png": {
+      "size": [
+        2064,
+        2752
+      ],
+      "headline": [
+        384.0,
+        150.74198047419804,
+        1680.0,
+        256.74198047419804
+      ],
+      "support": [
+        612.0,
+        290.88675034867504,
+        1451.0,
+        346.88675034867504
+      ],
+      "device": [
+        201,
+        448,
+        1862,
+        2635
+      ],
+      "callout": [
+        530,
+        1227,
+        1497,
+        1361
+      ],
+      "headlineLines": [
+        "Your Photos Stay Private"
+      ]
+    },
+    "screenshots/ipad/13-inch/06-pay-once.png": {
+      "size": [
+        2064,
+        2752
+      ],
+      "headline": [
+        378.0,
+        152.74198047419804,
+        1685.0,
+        256.74198047419804
+      ],
+      "support": [
+        627.0,
+        290.88675034867504,
+        1437.0,
+        345.88675034867504
+      ],
+      "device": [
+        201,
+        448,
+        1862,
+        2635
+      ],
+      "callout": [
+        1115,
+        1095,
+        1834,
+        1825
+      ],
+      "headlineLines": [
+        "Pay Once. Yours Forever."
+      ]
+    }
+  },
+  "header": {
+    "header/ExactSize-header-21x9-3840x1646.png": {
+      "size": [
+        3840,
+        1646
+      ],
+      "safeArea": [
+        1097,
+        493,
+        1646,
+        661
+      ],
+      "keyArt": {
+        "brand": [
+          1675,
+          554,
+          2164.108,
+          686
+        ],
+        "headline": [
+          1273.0,
+          749.945375,
+          2567.0,
+          855.945375
+        ],
+        "support": [
+          1326.0,
+          879.695875,
+          2514.0,
+          926.695875
+        ],
+        "sizes": [
+          1592,
+          980,
+          2247,
+          1092
+        ]
+      },
+      "auxiliary": {
+        "before": [
+          227,
+          328,
+          923,
+          1789
+        ],
+        "after": [
+          2915,
+          328,
+          3611,
+          1789
+        ]
+      }
+    },
+    "header/ExactSize-header-16x9-universal-5244x2950.png": {
+      "size": [
+        5244,
+        2950
+      ],
+      "safeArea": [
+        1921,
+        660,
+        1402,
+        962
+      ],
+      "keyArt": {
+        "brand": [
+          2355,
+          713,
+          2888.8520000000003,
+          857
+        ],
+        "headline": [
+          2209.0,
+          940.272,
+          3034.0,
+          1224.23
+        ],
+        "support": [
+          2253.0,
+          1254.048,
+          2991.0,
+          1381.198
+        ],
+        "sizes": [
+          2257,
+          1443,
+          2986,
+          1568
+        ]
+      },
+      "auxiliary": {
+        "before": [
+          621,
+          483,
+          1685,
+          2715
+        ],
+        "after": [
+          3558,
+          483,
+          4622,
+          2715
+        ]
+      }
+    }
+  },
+  "search": {
+    "search-results/ExactSize-search-3840x2560.png": {
+      "size": [
+        3840,
+        2560
+      ],
+      "safeArea": [
+        836,
+        765,
+        2168,
+        1030
+      ],
+      "keyArt": {
+        "brand": [
+          1636,
+          785,
+          2203.88,
+          939
+        ],
+        "sizes": [
+          1232,
+          1022,
+          2607,
+          1269
+        ],
+        "benefit1": [
+          836,
+          1383,
+          1515,
+          1774
+        ],
+        "benefit2": [
+          1580,
+          1383,
+          2259,
+          1774
+        ],
+        "benefit3": [
+          2324,
+          1383,
+          3004,
+          1774
+        ]
+      }
+    }
+  },
+  "sizes": {
+    "before": "4.8 MB",
+    "after": "187 KB"
+  },
+  "fonts": {
+    "display": "/System/Library/Fonts/SFNS.ttf (wght 700)",
+    "text": "/System/Library/Fonts/SFNS.ttf (wght 500)",
+    "semibold": "/System/Library/Fonts/SFNS.ttf (wght 600)"
+  }
+}
