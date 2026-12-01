@@ -9,10 +9,10 @@ enum AppConfiguration {
     static let displayName = "ExactSize"
     static let bundleIdentifier = "com.j2grows.exactsize"
 
-    static let supportEmail = "support@j2grows.co.uk"
+    static let supportEmail = "support@j2studio.co.uk"
     // Validated by the generator; force-unwrapping a literal is safe.
-    static let supportURL = URL(string: "https://j2grows.co.uk/exactsize")!
-    static let privacyPolicyURL = URL(string: "https://j2grows.co.uk/exactsize/privacy")!
+    static let supportURL = URL(string: "https://j2studio.co.uk/support/#exactsize")!
+    static let privacyPolicyURL = URL(string: "https://j2studio.co.uk/apps/exactsize/privacy/")!
 
     /// Paid up front on the App Store (£2.99): no in-app purchases, no
     /// subscriptions, no locked features.
