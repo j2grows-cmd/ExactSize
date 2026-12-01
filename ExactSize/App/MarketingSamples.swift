@@ -267,7 +267,7 @@ enum MarketingSamples {
                 context.fillPath()
             }
             context.restoreGState()
-            treeline = (0...120).map { k in
+            treeline = (0...120).map { (k: Int) -> CGPoint in
                 let x = w * Double(k) / 120
                 return CGPoint(x: x, y: h - h * 0.07 - h * 0.05 * max(0, sin(Double(k) / 120 * .pi * 1.2 + 0.3)))
             }

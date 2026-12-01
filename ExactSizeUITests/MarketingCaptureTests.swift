@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// Captures the six App Store screens from the real app. Not a functional
@@ -33,12 +34,13 @@ final class MarketingCaptureTests: XCTestCase {
         let app = launch(seed: "hero")
         selectTarget("target.200000", in: app)
         app.buttons["configure.process"].tap()
-        let summary = app.descendants(matching: .any)["results.summary"]
+        let summary = app.descendants(matching: .any)["results.summary"].firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 180), "results did not appear")
         let sizes = try fileSizes(in: summary.label)
         XCTAssertEqual(sizes.before, "4.8 MB", "the hero photo must show as 4.8 MB: \(summary.label)")
         settle()
-        try capture(1, app: app, callout: [summary], values: ["before": sizes.before, "after": sizes.after, "summary": summary.label])
+        try capture(1, app: app, callout: elements(app, "results.summary"),
+                    values: ["before": sizes.before, "after": sizes.after, "summary": summary.label])
     }
 
     /// 2 – Compress to Your Target Size. Configure with 200 KB selected.
@@ -46,7 +48,7 @@ final class MarketingCaptureTests: XCTestCase {
         let app = launch(seed: "hero")
         selectTarget("target.200000", in: app)
         let chips = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'target.'")).allElementsBoundByIndex
-        let header = app.staticTexts["Maximum file size"]
+        let header = app.staticTexts["Maximum file size"].firstMatch
         let footer = element(app, containing: "or smaller, measured")
         position(footer, atFraction: 0.86, in: app)
         settle()
@@ -64,13 +66,13 @@ final class MarketingCaptureTests: XCTestCase {
         let passport = app.buttons["Passport / ID (600 × 600)"]
         XCTAssertTrue(passport.waitForExistence(timeout: 5))
         passport.tap()
-        let output = app.descendants(matching: .any)["dimensions.outputSize"]
+        let output = app.descendants(matching: .any)["dimensions.outputSize"].firstMatch
         XCTAssertTrue(output.waitForExistence(timeout: 5))
         XCTAssertTrue(output.label.contains("600 × 600") || element(app, containing: "600 × 600").exists, output.label)
         position(output, atFraction: 0.8, in: app)
         settle()
-        let width = app.textFields["dimensions.width"], height = app.textFields["dimensions.height"]
-        try capture(3, app: app, callout: [width, height, output])
+        try capture(3, app: app, callout: elements(app, "dimensions.width") + elements(app, "dimensions.height")
+                    + elements(app, "dimensions.outputSize"))
     }
 
     /// 4 – Convert Image Formats. The JPEG / PNG / HEIC picker.
@@ -82,20 +84,19 @@ final class MarketingCaptureTests: XCTestCase {
         let segments = ["JPEG", "PNG", "HEIC"].map { app.buttons[$0].firstMatch }.filter(\.exists)
         XCTAssertGreaterThanOrEqual(segments.count, 2, "format segments missing")
         segments.last?.tap()
-        let explanation = element(app, containing: segments.count == 3 ? "HEIC" : "PNG")
         position(picker, atFraction: 0.5, in: app)
         settle()
-        try capture(4, app: app, callout: [app.staticTexts["Format"]] + segments,
-                    values: ["formats": segments.map(\.label).joined(separator: ","), "explanation": explanation.label])
+        try capture(4, app: app, callout: [app.staticTexts["Format"].firstMatch] + segments,
+                    values: ["formats": segments.map(\.label).joined(separator: ",")])
     }
 
     /// 5 – Your Photos Stay Private. The import screen and its privacy note.
     func test05Private() throws {
         let app = launch(seed: nil)
-        let note = app.descendants(matching: .any)["import.privacyNote"]
+        let note = app.descendants(matching: .any)["import.privacyNote"].firstMatch
         XCTAssertTrue(note.waitForExistence(timeout: 10))
         settle()
-        try capture(5, app: app, callout: [note])
+        try capture(5, app: app, callout: elements(app, "import.privacyNote"))
     }
 
     /// 6 – Pay Once. Yours Forever. Batch results for six photos.
@@ -103,14 +104,16 @@ final class MarketingCaptureTests: XCTestCase {
         let app = launch(seed: "batch", expectedPhotos: 6)
         selectTarget("target.500000", in: app)
         app.buttons["configure.process"].tap()
-        let summary = app.descendants(matching: .any)["results.summary"]
+        let summary = app.descendants(matching: .any)["results.summary"].firstMatch
         XCTAssertTrue(summary.waitForExistence(timeout: 300), "results did not appear")
-        XCTAssertTrue(summary.label.contains("All 6 photos are ready"), summary.label)
-        let list = app.descendants(matching: .any)["results.list"]
+        let summaryLabel = summary.label
+        XCTAssertTrue(summaryLabel.contains("All 6 photos are ready"), summaryLabel)
+        let list = app.descendants(matching: .any)["results.list"].firstMatch
         XCTAssertTrue(list.waitForExistence(timeout: 5))
-        position(list, atFraction: 0.62, in: app)
+        let rows = elements(app, "results.list")
+        position(rows.last ?? list, atFraction: 0.9, in: app, alignBottom: true)
         settle()
-        try capture(6, app: app, callout: [list], values: ["summary": summary.label])
+        try capture(6, app: app, callout: elements(app, "results.list"), values: ["summary": summaryLabel])
     }
 
     // MARK: Helpers
@@ -136,8 +139,14 @@ final class MarketingCaptureTests: XCTestCase {
         return app
     }
 
+    /// Every element carrying `identifier`. SwiftUI copies a container's
+    /// identifier onto its children, so a card can be several elements.
+    private func elements(_ app: XCUIApplication, _ identifier: String) -> [XCUIElement] {
+        app.descendants(matching: .any).matching(identifier: identifier).allElementsBoundByIndex
+    }
+
     private func selectTarget(_ identifier: String, in app: XCUIApplication) {
-        let chip = app.buttons[identifier]
+        let chip = app.buttons[identifier].firstMatch
         position(chip, atFraction: 0.6, in: app)
         chip.tap()
     }
@@ -148,7 +157,7 @@ final class MarketingCaptureTests: XCTestCase {
 
     /// Scrolls the vertical scroll view holding `element` with slow drags (no
     /// momentum) until the element's centre sits at `fraction` of the screen height.
-    private func position(_ element: XCUIElement, atFraction fraction: CGFloat, in app: XCUIApplication) {
+    private func position(_ element: XCUIElement, atFraction fraction: CGFloat, in app: XCUIApplication, alignBottom: Bool = false) {
         XCTAssertTrue(element.waitForExistence(timeout: 10), "missing \(element)")
         let window = app.windows.firstMatch.frame
         let identifier = element.identifier
@@ -157,16 +166,16 @@ final class MarketingCaptureTests: XCTestCase {
             : app.scrollViews.containing(.any, identifier: identifier).firstMatch
         let area = scrollView.exists ? scrollView.frame : window
         for _ in 0..<14 {
-            let delta = element.frame.midY - window.height * fraction
+            let delta = (alignBottom ? element.frame.maxY : element.frame.midY) - window.height * fraction
             if abs(delta) < 20 { break }
             let step = max(-area.height * 0.4, min(area.height * 0.4, delta))
             let origin = app.coordinate(withNormalizedOffset: .zero)
             let x = area.maxX - min(30, area.width * 0.1)
             let start = origin.withOffset(CGVector(dx: x, dy: area.midY + step / 2))
             let end = origin.withOffset(CGVector(dx: x, dy: area.midY - step / 2))
-            let before = element.frame.midY
+            let before = element.frame.minY
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.4)
-            if abs(element.frame.midY - before) < 2 { break } // reached the end of the content
+            if abs(element.frame.minY - before) < 2 { break } // reached the end of the content
         }
     }
 
