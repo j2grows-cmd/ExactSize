@@ -1,6 +1,6 @@
 # ExactSize Privacy Policy (draft)
 
-_Last updated: 29 November 2026. Publish at https://j2grows.co.uk/exactsize/privacy (confirm URL before submission) and keep identical to the in-app policy (`PrivacyPolicyView`)._
+_Last updated: 29 November 2026. Published at https://j2studio.co.uk/apps/exactsize/privacy/ and keep identical to the in-app policy (`PrivacyPolicyView`)._
 
 **Summary.** ExactSize doesn't collect, receive, sell or share any personal data. There is no account, advertising,
 analytics or tracking, and the app makes no network connections.
@@ -22,7 +22,7 @@ off to keep it.
 
 **Changes.** Any change to this policy will be published at this address with a new date.
 
-**Contact.** support@j2grows.co.uk (confirm before submission)
+**Contact.** support@j2studio.co.uk
 
 ## App Store Connect privacy answers
 

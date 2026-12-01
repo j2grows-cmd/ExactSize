@@ -10,10 +10,10 @@
 | Secondary category | Utilities |
 | Age rating | 4+ (no objectionable content) |
 | Devices | iPhone and iPad (iOS/iPadOS 17+) |
-| Copyright | © 2026 J2Grows |
+| Copyright | © 2026 J2Studio |
 | Privacy | Data Not Collected |
-| Support URL | https://j2grows.co.uk/exactsize (confirm) |
-| Privacy policy URL | https://j2grows.co.uk/exactsize/privacy (confirm) |
+| Support URL | https://j2studio.co.uk/support/#exactsize |
+| Privacy policy URL | https://j2studio.co.uk/apps/exactsize/privacy/ |
 
 ## Promotional text (170)
 

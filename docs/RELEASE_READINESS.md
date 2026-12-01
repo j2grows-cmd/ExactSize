@@ -83,8 +83,9 @@ Real photographs compress far better than random noise, so they keep more pixels
 
 ## Remaining risks
 
-1. **Placeholder URLs/email**: `https://j2grows.co.uk/exactsize`, `/privacy` and `support@j2grows.co.uk` are
-   assumptions; confirm or change in `AppConfiguration.swift`, docs and App Store Connect before submission.
+1. **Support URLs/email**: now `https://j2studio.co.uk/support/#exactsize`, `https://j2studio.co.uk/apps/exactsize/privacy/` and
+   `support@j2studio.co.uk` (J2Studio). Confirm the pages are live and the mailbox receives mail before submission, and
+   enter the same URLs in App Store Connect.
 2. **Quality vs dimensions trade-off** is tuned on synthetic noise. The 0.40 quality floor and 25%-per-step shrink
    are sensible defaults but should be eyeballed on real portraits at 50–100 KB.
 3. **HEIC output** is accepted by few upload forms; the UI says so. HEIC is flattened (no alpha) by design.

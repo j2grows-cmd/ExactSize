@@ -6,7 +6,7 @@ Run the unsigned tests first and set up signing using [the Codemagic guide](CODE
 
 - [ ] `DEVELOPMENT_TEAM` is set (98U55JP8YU) and `APP_STORE_APPLE_ID` is set in `codemagic.yaml`.
 - [ ] Price £2.99, Data Not Collected, Photo & Video category.
-- [ ] Privacy policy and support page are live at the configured URLs (https://j2grows.co.uk/exactsize/privacy, https://j2grows.co.uk/exactsize) and match `PrivacyPolicyView` (source text: `PRIVACY_POLICY.md`).
+- [ ] Privacy policy and support page are live at the configured URLs (https://j2studio.co.uk/apps/exactsize/privacy/, https://j2studio.co.uk/support/#exactsize) and match `PrivacyPolicyView` (source text: `PRIVACY_POLICY.md`).
 
 ## Before every release
 
